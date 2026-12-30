@@ -1,0 +1,19 @@
+name: WordPress directory readiness
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plugin-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the actual installable plugin ZIP
+        run: unzip -q dist/layout-content-audit-0.1.0.zip -d .build
+      - uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: .build/layout-content-audit
+          slug: layout-content-audit
