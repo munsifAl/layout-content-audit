@@ -1,0 +1,48 @@
+name: WordPress and Elementor integration
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: lca_ci_database_only
+          MYSQL_DATABASE: wordpress
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -plca_ci_database_only"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mysqli
+          tools: wp-cli
+          coverage: none
+      - name: Install disposable WordPress site
+        env:
+          DB_PORT: ${{ job.services.mysql.ports[3306] }}
+        run: |
+          site="$RUNNER_TEMP/lca-wordpress"
+          mkdir -p "$site"
+          wp core download --path="$site"
+          wp config create --path="$site" --dbname=wordpress --dbuser=root --dbpass=lca_ci_database_only --dbhost="127.0.0.1:$DB_PORT" --skip-check
+          wp core install --path="$site" --url=https://example.test --title='Layout Audit CI' --admin_user=lca_test_admin --admin_password="$(openssl rand -hex 24)" --admin_email=ci@example.test --skip-email
+          wp plugin install elementor --path="$site" --activate
+          cp -R "$GITHUB_WORKSPACE" "$site/wp-content/plugins/layout-content-audit"
+          wp plugin activate layout-content-audit --path="$site"
+          wp core version --path="$site"
+          wp plugin list --path="$site"
+      - name: Test permissions, scan findings, CSV safety, and persistence
+        run: wp eval-file "$GITHUB_WORKSPACE/tests/wordpress-integration.php" --path="$RUNNER_TEMP/lca-wordpress"

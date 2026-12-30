@@ -1,4 +1,12 @@
-# Staging acceptance checklist
+# Testing Layout Content Audit
+
+## Automated testing
+
+- `PHP checks`: syntax checks and pure scanner unit tests on PHP 7.4, 8.2 and 8.4.
+- `WordPress and Elementor integration`: installs the latest stable WordPress and Elementor on a disposable CI database, activates the plugin, runs a synthetic document fixture, checks permission boundaries and ensures scan results change when content is corrected.
+- See the repository Actions tab for actual run results. Do not treat a queued or failed run as a pass.
+
+## Manual staging acceptance checklist
 
 - Install the ZIP on WordPress 6.2+ with Elementor activated.
 - Create a draft page: nested container, H1 then H3, image with blank alt, button with blank URL. Run the audit and verify review cues.

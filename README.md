@@ -1,5 +1,7 @@
 # Layout Content Audit
 
+[![PHP checks](https://github.com/munsifAl/layout-content-audit/actions/workflows/checks.yml/badge.svg)](https://github.com/munsifAl/layout-content-audit/actions/workflows/checks.yml) [![WordPress integration](https://github.com/munsifAl/layout-content-audit/actions/workflows/wordpress-integration.yml/badge.svg)](https://github.com/munsifAl/layout-content-audit/actions/workflows/wordpress-integration.yml)
+
 A free, GPL-licensed WordPress plugin for reviewing saved Elementor page content before launch. It runs entirely in the WordPress admin, with no external requests, API key, analytics or automatic edits.
 
 ## What it checks
@@ -35,6 +37,10 @@ php tests/scanner-test.php
 ```
 
 A GitHub Actions workflow runs the pure-PHP checks on PHP 7.4, 8.2 and 8.4. A separate live WordPress integration test is recommended; see TESTING.md.
+
+## Help test real sites (staging only)
+
+Are you an Elementor developer or accessibility practitioner? Try the release candidate on a staging site, report reproducible false positives or missing checks, and share your WordPress/Elementor/PHP versions via [GitHub Issues](https://github.com/munsifAl/layout-content-audit/issues). Real feedback is welcome whether you find a bug or not. Never share private client content or credentials.
 
 ## Contributions
 
